@@ -334,9 +334,174 @@ footer span{color:var(--pink)}
   .contact-card{padding:30px 22px}
   .tool{width:76px;height:76px}
 }
+
+/* ============================================================
+   ✦ 升级层：封面 IP 视觉 + 丝滑转场（保留原有全部功能）
+   ============================================================ */
+
+/* 顶部滚动进度条 */
+.scroll-progress{
+  position:fixed;top:0;left:0;height:2px;width:0;z-index:130;
+  background:linear-gradient(90deg,var(--pink-deep),var(--pink),#ffd9ea);
+  box-shadow:0 0 12px var(--pink);pointer-events:none;transition:width .08s linear;
+}
+
+/* 星光粒子 */
+.starfield{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.starfield i{
+  position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;
+  box-shadow:0 0 7px 1px rgba(255,175,220,.95);
+  animation:twinkle var(--d,3s) ease-in-out infinite alternate;animation-delay:var(--delay,0s);
+}
+@keyframes twinkle{0%{opacity:.08;transform:scale(.5)}100%{opacity:.95;transform:scale(1.5)}}
+
+/* Hero：PORTFOLIO 背景大字（呼应封面） */
+.hero-portfolio{
+  position:absolute;z-index:0;left:48%;top:44%;transform:translate(-50%,-50%);
+  font-size:clamp(96px,21vw,320px);font-weight:900;letter-spacing:.01em;line-height:1;
+  color:rgba(255,77,157,.075);-webkit-text-stroke:1px rgba(255,77,157,.12);
+  white-space:nowrap;pointer-events:none;user-select:none;text-shadow:0 0 70px rgba(179,20,102,.2);
+}
+
+/* Hero 顶部四方向导航（封面顶部） */
+.hero-topnav{
+  position:absolute;top:98px;left:0;right:0;z-index:3;
+  max-width:calc(var(--max) - 56px);margin:0 auto;padding:0 28px;
+  display:flex;gap:16px;flex-wrap:wrap;align-items:center;
+  font-size:11px;letter-spacing:.12em;color:var(--muted);
+}
+.hero-topnav a{transition:.25s;padding-bottom:3px;border-bottom:1px solid transparent;white-space:nowrap}
+.hero-topnav a:hover{color:#fff}
+.hero-topnav a.hl{color:var(--pink);border-bottom-color:var(--pink);text-shadow:0 0 14px rgba(255,77,157,.55)}
+.hero-topnav .sep{opacity:.28}
+
+/* Hero 右上角年份 */
+.hero-year{position:absolute;top:98px;right:28px;z-index:3;font-size:11px;letter-spacing:.24em;color:var(--muted)}
+
+/* Hero 底部四方向入口 */
+.hero-directions{
+  position:absolute;bottom:28px;left:0;right:0;z-index:3;
+  max-width:calc(var(--max) - 56px);margin:0 auto;padding:0 28px;
+  display:flex;gap:0;align-items:flex-end;
+}
+.hero-dir{
+  flex:1;display:flex;flex-direction:column;gap:5px;padding:14px 0 14px 18px;
+  border:0;border-left:1px solid var(--line);background:none;text-align:left;
+  color:var(--text);cursor:pointer;transition:padding .35s cubic-bezier(.22,1,.36,1),background .35s;font:inherit;
+}
+.hero-dir:first-child{border-left-color:var(--pink)}
+.hero-dir:hover{padding-left:28px;background:linear-gradient(90deg,rgba(255,77,157,.12),transparent)}
+.hero-dir .dn{font-size:clamp(24px,2.8vw,36px);font-weight:900;color:transparent;-webkit-text-stroke:1px var(--pink);line-height:1;transition:.35s}
+.hero-dir:hover .dn{color:var(--pink);-webkit-text-stroke:0;text-shadow:0 0 20px rgba(255,77,157,.5)}
+.hero-dir .dt{font-size:11px;letter-spacing:.04em}
+.hero-dir .de{font-size:8px;letter-spacing:.11em;color:var(--muted);text-transform:uppercase}
+
+/* 首屏入场序列 */
+.anim-up{opacity:0;transform:translateY(30px);animation:animUp .95s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes animUp{to{opacity:1;transform:none}}
+.d1{animation-delay:.12s}.d2{animation-delay:.28s}.d3{animation-delay:.44s}
+.d4{animation-delay:.6s}.d5{animation-delay:.76s}.d6{animation-delay:.92s}
+.anim-fade{opacity:0;animation:fadeIn 1.6s ease forwards;animation-delay:.5s}
+
+/* 主标题更贴近封面：粉红发光（注意：clip 必须写在 background 简写之后，避免被重置为 border-box） */
+.hero h1{background:linear-gradient(135deg,#fff 0%,#ffe0ef 32%,var(--pink) 76%,var(--pink-deep) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;filter:drop-shadow(0 0 30px rgba(255,77,157,.35))}
+
+/* 章节序号水印 + 内容层级 */
+.sec-watermark{position:absolute;right:3vw;top:48%;transform:translateY(-50%);font-size:clamp(120px,18vw,250px);font-weight:900;line-height:1;color:rgba(255,77,157,.035);pointer-events:none;user-select:none;z-index:0;white-space:nowrap}
+.wrap{position:relative;z-index:1}
+/* 已有 01-04 方向入口，隐藏旧的 SCROLL 提示避免重叠 */
+.hero-meta{display:none}
+
+/* reveal 更丝滑的分层进场 */
+.reveal{transition:opacity 1s cubic-bezier(.22,1,.36,1),transform 1s cubic-bezier(.22,1,.36,1)}
+
+/* 磁吸按钮 */
+.btn{transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .3s,background .3s,color .3s,border-color .3s}
+.magnetic{will-change:transform}
+
+/* ---------- ✦ 视频动效风格：3D 透视作品卡片 ---------- */
+.works-grid{perspective:1400px}
+.work.tilt3d{
+  transform-style:preserve-3d;
+  transition:transform .18s cubic-bezier(.22,1,.36,1),box-shadow .35s,border-color .35s;
+  will-change:transform;
+}
+.work.tilt3d:hover{
+  box-shadow:-18px 26px 60px rgba(0,0,0,.6),0 0 50px rgba(255,77,157,.16);
+  z-index:5;
+}
+/* 卡片内的文字层随透视轻微浮起 */
+.work.tilt3d .num,.work.tilt3d h3,.work.tilt3d .en,.work.tilt3d p,.work.tilt3d .view-hint{
+  transform:translateZ(26px);
+}
+.work.tilt3d .arrow,.work.tilt3d .pdf-badge{transform:translateZ(40px)}
+/* 玻璃高光跟随鼠标（由 JS 更新 --mx/--my） */
+.work.tilt3d::after{
+  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.14),transparent 42%);
+  opacity:0;transition:opacity .35s;
+}
+.work.tilt3d:hover::after{opacity:1}
+/* 作品主视觉：完整铺开占满整张卡片，底部深色条承载文字 */
+.work.tilt3d{
+  min-height:330px;
+  display:flex;flex-direction:column;justify-content:flex-end;
+}
+.work.tilt3d::before{
+  content:"";position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;border-radius:inherit;
+  background-image:
+    linear-gradient(to top,rgba(6,3,5,.94) 0%,rgba(6,3,5,.72) 24%,rgba(6,3,5,.14) 56%,rgba(6,3,5,.30) 100%),
+    var(--cover,none);
+  background-size:100% 100%;background-position:center center;
+  filter:none;opacity:1;transition:transform .6s cubic-bezier(.22,1,.36,1);
+}
+.work.tilt3d:hover::before{transform:scale(1.06)}
+/* 大编号水印固定在图片上方左侧 */
+.work.tilt3d .num{position:absolute;left:30px;top:22px;text-shadow:0 2px 14px rgba(0,0,0,.9)}
+/* 标题/描述加阴影 */
+.work.tilt3d h3,.work.tilt3d .en,.work.tilt3d p{text-shadow:0 2px 12px rgba(0,0,0,.9),0 1px 3px rgba(0,0,0,.95)}
+.work.tilt3d p{color:#f2e9ef;max-width:92%}
+
+/* ---------- ✦ 视频动效风格：章节大字揭幕 ---------- */
+.reveal-curtain{position:relative;overflow:hidden}
+.curtain-word{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  font-size:clamp(70px,13vw,190px);font-weight:900;letter-spacing:.04em;line-height:1;
+  color:rgba(255,255,255,.055);-webkit-text-stroke:1px rgba(255,77,157,.14);
+  white-space:nowrap;pointer-events:none;user-select:none;z-index:0;
+}
+.reveal-curtain .sec-head{position:relative;z-index:1}
+
+/* ---------- ✦ 视频动效风格：横向滚动作品缩略带 ---------- */
+.filmstrip{position:relative;margin:6px 0 54px;overflow:hidden;padding:6px 0 14px}
+.filmstrip::before,.filmstrip::after{content:"";position:absolute;top:0;bottom:0;width:12%;z-index:3;pointer-events:none}
+.filmstrip::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
+.filmstrip::after{right:0;background:linear-gradient(-90deg,var(--bg),transparent)}
+.filmstrip-track{display:flex;gap:14px;width:max-content;will-change:transform}
+.filmstrip-item{
+  flex:none;width:158px;height:96px;border-radius:8px;overflow:hidden;position:relative;
+  border:1px solid var(--line);background:var(--bg3);cursor:pointer;
+  filter:grayscale(.85) brightness(.7);transition:filter .4s,transform .4s,border-color .4s,box-shadow .4s;
+}
+.filmstrip-item:hover{filter:none;transform:translateY(-6px) scale(1.04);border-color:var(--pink);box-shadow:0 16px 36px rgba(0,0,0,.5),0 0 26px rgba(255,77,157,.22);z-index:4}
+.filmstrip-item img{width:100%;height:100%;object-fit:cover;display:block}
+.filmstrip-item .cap{
+  position:absolute;left:0;right:0;bottom:0;padding:16px 9px 7px;font-size:10px;letter-spacing:.06em;color:#fff;
+  background:linear-gradient(transparent,rgba(0,0,0,.85));
+}
+.filmstrip-label{display:flex;align-items:center;gap:10px;font-size:10px;letter-spacing:.2em;color:var(--muted);margin-bottom:12px}
+.filmstrip-label i{display:block;width:22px;height:1px;background:var(--pink)}
+
+@media(max-width:900px){.hero-directions,.hero-topnav,.hero-year,.hero-portfolio,.sec-watermark{display:none}}
+@media(max-width:700px){.work.tilt3d .num,.work.tilt3d h3,.work.tilt3d .en,.work.tilt3d p,.work.tilt3d .view-hint{transform:none}}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
 </style>
 </head>
 <body>
+
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
 <!-- NAV -->
 <nav class="nav" id="nav">
@@ -361,30 +526,48 @@ footer span{color:var(--pink)}
     <source src="assets/hero-loop.mp4" type="video/mp4">
   </video>
   <div class="hero-shade"></div>
+  <div class="starfield" id="starfield" aria-hidden="true"></div>
+  <div class="hero-portfolio" data-parallax="0.12" aria-hidden="true">PORTFOLIO</div>
+
+  <nav class="hero-topnav anim-up d1" aria-label="作品方向快捷导航">
+    <a href="#works" data-goto="0">TVC 新媒体视频设计</a><span class="sep">|</span>
+    <a href="#works" data-goto="1">AIGC 运营设计</a><span class="sep">|</span>
+    <a href="#works" data-goto="2" class="hl">UI 设计</a><span class="sep">|</span>
+    <a href="#works" data-goto="3">活动 KV 设计</a>
+  </nav>
+  <div class="hero-year anim-up d1">@ 2026</div>
+
   <div class="hero-in">
-    <div class="tagline"><i></i>TVC 新媒体视频设计 · AIGC 运营设计 · UI 设计 · 活动 KV 设计</div>
-    <h1>董思彤</h1>
-    <div class="hero-sub">（<em>简历</em> &amp; 作品集）</div>
-    <div class="hero-roles">
+    <div class="tagline anim-up d2"><i></i>TVC 新媒体视频设计 · AIGC 运营设计 · UI 设计 · 活动 KV 设计</div>
+    <h1 class="anim-up d3">董思彤</h1>
+    <div class="hero-sub anim-up d3">（<em>简历</em> &amp; 作品集）</div>
+    <div class="hero-roles anim-up d4">
       <span>视觉设计师 VISUAL DESIGNER</span>
       <span>UI 设计师 UI DESIGNER</span>
       <span>AIGC 设计师</span>
       <span>平面设计师 GRAPHIC DESIGNER</span>
     </div>
-    <p class="hero-desc">用视觉创造价值，让设计传递故事。把想法变成看得见的画面，用设计语言讲述品牌与用户的连接。</p>
-    <div class="hero-btns">
-      <a href="#works" class="btn btn-primary">浏览作品方向 <span>↓</span></a>
-      <button type="button" class="btn btn-ghost btn-resume pdf-trigger" data-pdf="assets/resume.pdf" data-pages="assets/pages/resume" data-count="1" data-title="董思彤 · 个人简历" aria-label="在页面内查看个人简历"><span class="resume-eye" aria-hidden="true">◉</span>查看简历</button>
+    <p class="hero-desc anim-up d5">用视觉创造价值，让设计传递故事。把想法变成看得见的画面，用设计语言讲述品牌与用户的连接。</p>
+    <div class="hero-btns anim-up d6">
+      <a href="#works" class="btn btn-primary magnetic">浏览作品方向 <span>↓</span></a>
+      <button type="button" class="btn btn-ghost btn-resume magnetic pdf-trigger" data-pdf="assets/resume.pdf" data-pages="assets/pages/resume" data-count="1" data-title="董思彤 · 个人简历" aria-label="在页面内查看个人简历"><span class="resume-eye" aria-hidden="true">◉</span>查看简历</button>
     </div>
+  </div>
+
+  <div class="hero-directions anim-up d6">
+    <button type="button" class="hero-dir" data-goto="0"><span class="dn">01</span><span class="dt">TVC 新媒体视频设计</span><span class="de">TVC NEW MEDIA VIDEO</span></button>
+    <button type="button" class="hero-dir" data-goto="1"><span class="dn">02</span><span class="dt">AIGC 运营设计</span><span class="de">AIGC OPERATION DESIGN</span></button>
+    <button type="button" class="hero-dir" data-goto="2"><span class="dn">03</span><span class="dt">UI 设计</span><span class="de">UI DESIGN</span></button>
+    <button type="button" class="hero-dir" data-goto="3"><span class="dn">04</span><span class="dt">活动 KV 设计</span><span class="de">ACTIVITY KV DESIGN</span></button>
   </div>
   <div class="hero-meta">
     <div class="scroll">SCROLL TO EXPLORE</div>
-    <div class="year">@ 2026 · TIANJIN</div>
   </div>
 </section>
 
 <!-- ABOUT -->
 <section class="about" id="about">
+  <div class="sec-watermark" data-parallax="0.06" aria-hidden="true">01</div>
   <div class="wrap">
     <div class="sec-head reveal">
       <div class="sec-num">01 / ABOUT ME</div>
@@ -464,23 +647,39 @@ footer span{color:var(--pink)}
 
 <!-- WORKS -->
 <section class="works" id="works">
+  <div class="sec-watermark" data-parallax="0.06" aria-hidden="true">02</div>
   <div class="wrap">
-    <div class="sec-head reveal">
+    <div class="sec-head reveal reveal-curtain">
+      <div class="curtain-word" data-curtain="DIRECTIONS" aria-hidden="true">DIRECTIONS</div>
       <div class="sec-num">02 / WORK DIRECTIONS</div>
       <h2>作品<span>方向</span></h2>
       <p>四个主要创作方向，覆盖从动态影像到静态视觉的完整设计能力。</p>
     </div>
+    <div class="filmstrip reveal" aria-label="作品缩略图横向浏览">
+      <div class="filmstrip-label"><i></i>SELECTED WORKS · 滑动浏览</div>
+      <div class="filmstrip-track" id="filmstripTrack">
+        <div class="filmstrip-item" data-goto="0" title="美团IP｜TVC广告设计"><img src="assets/covers/work-01-meituan.jpg" alt="美团IP"><span class="cap">01 · 美团IP TVC</span></div>
+        <div class="filmstrip-item" data-goto="1" title="百乐PILOP×疯狂动物城"><img src="assets/covers/work-02-zootopia.jpg" alt="疯狂动物城"><span class="cap">02 · 疯狂动物城联名</span></div>
+        <div class="filmstrip-item" data-goto="2" title="问知大学生AI学习助手APP"><img src="assets/covers/work-03-ui.jpg" alt="问知APP"><span class="cap">03 · 问知 APP UI/UX</span></div>
+        <div class="filmstrip-item" data-goto="3" title="春日市集活动KV"><img src="assets/covers/work-04-kv.jpg" alt="春日市集"><span class="cap">04 · 春日市集 KV</span></div>
+        <div class="filmstrip-item" data-goto="1" title="疯狂动物城 · 更多"><img src="assets/pages/zootopia/page-8.jpg" alt="作品预览"><span class="cap">05 · 运营视觉延展</span></div>
+        <div class="filmstrip-item" data-goto="2" title="问知APP · 更多"><img src="assets/pages/ui/page-9.jpg" alt="作品预览"><span class="cap">06 · 界面设计细节</span></div>
+        <div class="filmstrip-item" data-goto="3" title="春日市集 · 更多"><img src="assets/pages/kv/page-12.jpg" alt="作品预览"><span class="cap">07 · 活动物料延展</span></div>
+        <div class="filmstrip-item" data-goto="0" title="美团IP · 更多"><img src="assets/pages/meituan/page-6.jpg" alt="作品预览"><span class="cap">08 · IP 视觉排版</span></div>
+      </div>
+    </div>
     <div class="works-grid">
-      <button class="work reveal work-link pdf-trigger" type="button" data-pdf="assets/work-01-meituan-ip.pdf" data-pages="assets/pages/meituan" data-count="10" data-title="美团IP｜TVC广告设计" data-video="assets/meituan-tvc.mp4" aria-label="预览美团IP TVC广告设计作品"><span class="pdf-badge">视频</span><div class="num">01</div><h3>美团IP｜TVC广告设计</h3><div class="en">MEITUAN IP · TVC COMMERCIAL</div><p>AIGC 赋能的品牌广告短片与 IP 视觉排版设计。点击观看视频与完整作品。</p><div class="view-hint">点击预览作品集 →</div><div class="arrow">↗</div></button>
-      <button class="work reveal work-link pdf-trigger" type="button" data-pdf="assets/work-02-zootopia.pdf" data-pages="assets/pages/zootopia" data-count="19" data-title="百乐PILOP×疯狂动物城618联名｜运营设计" aria-label="预览百乐PILOP疯狂动物城618联名运营设计"><span class="pdf-badge">PDF</span><div class="num">02</div><h3>百乐PILOP×疯狂动物城618联名｜运营设计</h3><div class="en">PILOP × ZOOTOPIA · 618 CAMPAIGN</div><p>借助 AIGC 工具完成的品牌联名运营视觉设计实践。</p><div class="view-hint">点击预览作品集 →</div><div class="arrow">↗</div></button>
-      <button class="work reveal work-link pdf-trigger" type="button" data-pdf="assets/ui-portfolio.pdf" data-pages="assets/pages/ui" data-count="21" data-title="问知大学生AI学习助手APP｜UIUX设计" aria-label="预览问知大学生AI学习助手APP UIUX设计"><span class="pdf-badge">PDF</span><div class="num">03</div><h3>问知大学生AI学习助手APP｜UIUX设计</h3><div class="en">WENZHI AI · UI/UX DESIGN</div><p>面向大学生的学习助手 APP，涵盖界面布局、视觉规范与交互细节。</p><div class="view-hint">点击预览作品集 →</div><div class="arrow">↗</div></button>
-      <button class="work reveal work-link pdf-trigger" type="button" data-pdf="assets/work-04-kv.pdf" data-pages="assets/pages/kv" data-count="20" data-title="春日市集活动｜KV设计" aria-label="预览春日市集活动KV设计"><span class="pdf-badge">PDF</span><div class="num">04</div><h3>春日市集活动｜KV设计</h3><div class="en">SPRING MARKET · KV DESIGN</div><p>主题活动主视觉与延展物料，用统一的视觉语言强化传播。</p><div class="view-hint">点击预览作品集 →</div><div class="arrow">↗</div></button>
+      <button class="work reveal work-link pdf-trigger tilt3d" type="button" style="--cover:url(assets/covers/work-01-meituan.jpg)" data-pdf="assets/work-01-meituan-ip.pdf" data-pages="assets/pages/meituan" data-count="10" data-title="美团IP｜TVC广告设计" data-video="assets/meituan-tvc.mp4" aria-label="预览美团IP TVC广告设计作品"><span class="pdf-badge">视频</span><div class="num">01</div><h3>美团IP｜TVC广告设计</h3><div class="en">MEITUAN IP · TVC COMMERCIAL</div><p>AIGC 赋能的品牌广告短片与 IP 视觉排版设计。点击观看视频与完整作品。</p><div class="view-hint">点击预览作品集 →</div><div class="arrow">↗</div></button>
+      <button class="work reveal work-link pdf-trigger tilt3d" type="button" style="--cover:url(assets/covers/work-02-zootopia.jpg)" data-pdf="assets/work-02-zootopia.pdf" data-pages="assets/pages/zootopia" data-count="19" data-title="百乐PILOP×疯狂动物城618联名｜运营设计" aria-label="预览百乐PILOP疯狂动物城618联名运营设计"><span class="pdf-badge">PDF</span><div class="num">02</div><h3>百乐PILOP×疯狂动物城618联名｜运营设计</h3><div class="en">PILOP × ZOOTOPIA · 618 CAMPAIGN</div><p>借助 AIGC 工具完成的品牌联名运营视觉设计实践。</p><div class="view-hint">点击预览作品集 →</div><div class="arrow">↗</div></button>
+      <button class="work reveal work-link pdf-trigger tilt3d" type="button" style="--cover:url(assets/covers/work-03-ui.jpg)" data-pdf="assets/ui-portfolio.pdf" data-pages="assets/pages/ui" data-count="21" data-title="问知大学生AI学习助手APP｜UIUX设计" aria-label="预览问知大学生AI学习助手APP UIUX设计"><span class="pdf-badge">PDF</span><div class="num">03</div><h3>问知大学生AI学习助手APP｜UIUX设计</h3><div class="en">WENZHI AI · UI/UX DESIGN</div><p>面向大学生的学习助手 APP，涵盖界面布局、视觉规范与交互细节。</p><div class="view-hint">点击预览作品集 →</div><div class="arrow">↗</div></button>
+      <button class="work reveal work-link pdf-trigger tilt3d" type="button" style="--cover:url(assets/covers/work-04-kv.jpg)" data-pdf="assets/work-04-kv.pdf" data-pages="assets/pages/kv" data-count="20" data-title="春日市集活动｜KV设计" aria-label="预览春日市集活动KV设计"><span class="pdf-badge">PDF</span><div class="num">04</div><h3>春日市集活动｜KV设计</h3><div class="en">SPRING MARKET · KV DESIGN</div><p>主题活动主视觉与延展物料，用统一的视觉语言强化传播。</p><div class="view-hint">点击预览作品集 →</div><div class="arrow">↗</div></button>
     </div>
   </div>
 </section>
 
 <!-- SKILLS -->
 <section class="skills" id="skills">
+  <div class="sec-watermark" data-parallax="0.06" aria-hidden="true">03</div>
   <div class="wrap">
     <div class="sec-head reveal">
       <div class="sec-num">03 / SKILLS</div>
@@ -523,6 +722,7 @@ footer span{color:var(--pink)}
 
 <!-- TIMELINE -->
 <section class="edu" id="timeline">
+  <div class="sec-watermark" data-parallax="0.06" aria-hidden="true">04</div>
   <div class="wrap">
     <div class="sec-head reveal" style="text-align:center">
       <div class="sec-num" style="justify-content:center">04 / EXPERIENCE</div>
@@ -548,6 +748,7 @@ footer span{color:var(--pink)}
 
 <!-- CONTACT -->
 <section class="contact" id="contact">
+  <div class="sec-watermark" data-parallax="0.06" aria-hidden="true">05</div>
   <div class="wrap">
     <div class="sec-head reveal">
       <div class="sec-num" style="justify-content:center">05 / CONTACT</div>
@@ -838,6 +1039,167 @@ document.querySelectorAll('.pdf-trigger').forEach(btn=>{
 closePdfBtn.addEventListener('click',closePdf);
 pdfModal.addEventListener('click',e=>{if(e.target===pdfModal)closePdf();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pdfModal.classList.contains('open'))closePdf();});
+
+/* ============================================================
+   ✦ 升级动效层（丝滑转场 / 视差 / 进度 / 磁吸 / 数字滚动）
+   ============================================================ */
+(function(){
+  const reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  // 1) 星光粒子
+  const sf=document.getElementById('starfield');
+  if(sf&&!reduce){
+    let s='';
+    for(let i=0;i<26;i++){
+      const x=(Math.random()*100).toFixed(1), y=(Math.random()*100).toFixed(1);
+      const d=(2+Math.random()*3.5).toFixed(1), delay=(Math.random()*4).toFixed(1);
+      const sz=(Math.random()>.85?3:2);
+      s+='<i style="left:'+x+'%;top:'+y+'%;width:'+sz+'px;height:'+sz+'px;--d:'+d+'s;--delay:'+delay+'s"></i>';
+    }
+    sf.innerHTML=s;
+  }
+
+  // 2) 顶部滚动进度 + 视差（统一 rAF 节流）
+  const prog=document.getElementById('scrollProgress');
+  const parallaxEls=[...document.querySelectorAll('[data-parallax]')];
+  let ticking=false;
+  function onFrame(){
+    ticking=false;
+    const y=window.scrollY||document.documentElement.scrollTop;
+    const max=document.documentElement.scrollHeight-window.innerHeight;
+    if(prog)prog.style.width=(max>0?(y/max*100):0)+'%';
+    if(!reduce){
+      parallaxEls.forEach(el=>{
+        const r=el.parentElement.getBoundingClientRect();
+        if(r.bottom<-100||r.top>window.innerHeight+100)return;
+        const rel=(r.top+r.height/2-window.innerHeight/2);
+        const sp=parseFloat(el.dataset.parallax)||.08;
+        el.style.transform='translateY(-50%) translateY('+(-rel*sp).toFixed(1)+'px)';
+      });
+    }
+  }
+  window.addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onFrame);}},{passive:true});
+  window.addEventListener('resize',()=>{if(!ticking){ticking=true;requestAnimationFrame(onFrame);}});
+  onFrame();
+
+  // 3) Hero 顶部/底部方向入口 → 平滑滚动到对应作品并高亮
+  const works=[...document.querySelectorAll('.works-grid .work')];
+  document.querySelectorAll('[data-goto]').forEach(el=>{
+    el.addEventListener('click',e=>{
+      e.preventDefault();
+      const idx=parseInt(el.dataset.goto,10)||0;
+      const target=works[idx];
+      const worksSec=document.getElementById('works');
+      if(!worksSec)return;
+      const top=worksSec.getBoundingClientRect().top+window.scrollY-64;
+      window.scrollTo({top,behavior:reduce?'auto':'smooth'});
+      if(target&&!reduce){
+        setTimeout(()=>{
+          target.style.transition='transform .5s cubic-bezier(.22,1,.36,1),box-shadow .5s,border-color .5s';
+          target.style.transform='translateY(-10px) scale(1.015)';
+          target.style.borderColor='var(--pink)';
+          target.style.boxShadow='0 22px 60px rgba(0,0,0,.45),0 0 44px rgba(255,77,157,.28)';
+          setTimeout(()=>{target.style.transform='';target.style.boxShadow='';target.style.borderColor='';},1100);
+        },reduce?0:700);
+      }
+    });
+  });
+
+  // 4) 磁吸按钮：鼠标靠近轻微吸附，移开复位
+  if(!reduce&&window.matchMedia('(hover:hover)').matches){
+    document.querySelectorAll('.magnetic').forEach(btn=>{
+      btn.addEventListener('mousemove',e=>{
+        const r=btn.getBoundingClientRect();
+        const x=(e.clientX-r.left-r.width/2)*.18, y=(e.clientY-r.top-r.height/2)*.28;
+        btn.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)';
+      });
+      btn.addEventListener('mouseleave',()=>{btn.style.transform='';});
+    });
+  }
+
+  // 5) 章节进入视口时，标题做一次轻微的"上浮聚焦" + 大字揭幕"掀开"
+  if(!reduce){
+    const heads=[...document.querySelectorAll('.sec-head')];
+    const io=new IntersectionObserver(entries=>{
+      entries.forEach(en=>{
+        if(en.isIntersecting){
+          en.target.animate(
+            [{opacity:.35,transform:'translateY(22px)'},{opacity:1,transform:'none'}],
+            {duration:750,easing:'cubic-bezier(.22,1,.36,1)'}
+          );
+          const cw=en.target.querySelector('.curtain-word');
+          if(cw){
+            // 巨大英文词从中间被"掀开"：先缩放铺满，再向两侧淡出
+            cw.animate([
+              {opacity:0,transform:'translate(-50%,-50%) scaleY(.02)',letterSpacing:'.6em'},
+              {opacity:.9,transform:'translate(-50%,-50%) scaleY(1)',letterSpacing:'.04em',offset:.38},
+              {opacity:0,transform:'translate(-50%,-50%) scale(1.25)',filter:'blur(6px)'}
+            ],{duration:1500,easing:'cubic-bezier(.22,1,.36,1)'});
+          }
+          io.unobserve(en.target);
+        }
+      });
+    },{threshold:.35});
+    heads.forEach(h=>io.observe(h));
+  }
+
+  // 6) 作品卡片 3D 透视跟随鼠标（视频核心动效）
+  const tiltCards=[...document.querySelectorAll('.work.tilt3d')];
+  if(!reduce&&window.matchMedia('(hover:hover)').matches){
+    tiltCards.forEach(card=>{
+      card.addEventListener('mousemove',e=>{
+        const r=card.getBoundingClientRect();
+        const px=(e.clientX-r.left)/r.width, py=(e.clientY-r.top)/r.height;
+        const rx=(.5-py)*12, ry=(px-.5)*16;
+        card.style.transform='perspective(1200px) rotateX('+rx.toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg) translateY(-8px)';
+        card.style.setProperty('--mx',(px*100).toFixed(1)+'%');
+        card.style.setProperty('--my',(py*100).toFixed(1)+'%');
+      });
+      card.addEventListener('mouseleave',()=>{
+        card.style.transform='';
+        card.style.setProperty('--mx','50%');
+        card.style.setProperty('--my','50%');
+      });
+    });
+  }
+
+  // 7) 横向作品缩略带：自动匀速滚动 + 鼠标悬停暂停 + 拖拽
+  const strip=document.getElementById('filmstripTrack');
+  if(strip&&!reduce){
+    let offset=0, dir=1, paused=false, dragging=false, startX=0, startOffset=0;
+    const step=()=>{
+      if(!paused&&!dragging){
+        const half=strip.scrollWidth/2;
+        offset-=0.35*dir;
+        if(half>0&&Math.abs(offset)>=half)offset=0;
+        strip.style.transform='translateX('+offset.toFixed(1)+'px)';
+      }
+      requestAnimationFrame(step);
+    };
+    // 复制一份内容实现无缝循环
+    strip.innerHTML+=strip.innerHTML;
+    requestAnimationFrame(step);
+    const wrap=strip.parentElement;
+    wrap.addEventListener('mouseenter',()=>paused=true);
+    wrap.addEventListener('mouseleave',()=>paused=false);
+    wrap.addEventListener('mousedown',e=>{dragging=true;startX=e.clientX;startOffset=offset;});
+    window.addEventListener('mouseup',()=>dragging=false);
+    window.addEventListener('mousemove',e=>{if(dragging){offset=startOffset+(e.clientX-startX);}});
+    // 点击缩略图跳转到对应作品
+    strip.querySelectorAll('.filmstrip-item').forEach(it=>{
+      it.addEventListener('click',()=>{
+        const idx=parseInt(it.dataset.goto,10)||0,target=works[idx];
+        if(!target)return;
+        const top=target.getBoundingClientRect().top+window.scrollY-90;
+        window.scrollTo({top,behavior:'smooth'});
+        target.animate(
+          [{boxShadow:'0 0 0 rgba(255,77,157,0)'},{boxShadow:'0 0 60px rgba(255,77,157,.45)'},{boxShadow:'0 0 0 rgba(255,77,157,0)'}],
+          {duration:1200,easing:'ease-out'}
+        );
+      });
+    });
+  }
+})();
 </script>
 </body>
 </html>
