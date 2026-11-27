@@ -469,6 +469,7 @@ footer span{color:var(--pink)}
   font-size:clamp(70px,13vw,190px);font-weight:900;letter-spacing:.04em;line-height:1;
   color:rgba(255,255,255,.055);-webkit-text-stroke:1px rgba(255,77,157,.14);
   white-space:nowrap;pointer-events:none;user-select:none;z-index:0;
+  opacity:0; /* 仅动画期间显现，结束后保持隐藏，避免与标题重叠 */
 }
 .reveal-curtain .sec-head{position:relative;z-index:1}
 
@@ -496,6 +497,55 @@ footer span{color:var(--pink)}
 @media(max-width:700px){.work.tilt3d .num,.work.tilt3d h3,.work.tilt3d .en,.work.tilt3d p,.work.tilt3d .view-hint{transform:none}}
 @media(prefers-reduced-motion:reduce){
   *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
+/* ============================================================
+   ✦ 移动端自适应修复：消除横向溢出，保证与 PC 一致的内容
+   ============================================================ */
+html,body{max-width:100%;overflow-x:hidden}
+/* grid/flex 子项默认 min-width:auto 会被固定宽度内容撑开，统一归零 */
+.about-grid>*,.skills-wrap>*,.wrap>*,.info-grid>*{min-width:0}
+/* 关于我：文件夹区域裁剪溢出、保持居中缩放，不撑开页面 */
+.about-visual{overflow:hidden}
+.photo-folder{flex:none}
+/* 章节大字揭幕词：限制在容器内 */
+.reveal-curtain{overflow:hidden}
+.curtain-word{max-width:100%;overflow:hidden;font-size:clamp(48px,12vw,150px)}
+/* 横向缩略带：轨道溢出由父级裁剪，父级自身不超出 */
+.filmstrip{max-width:100%;overflow:hidden}
+/* 作品卡片：小屏断开 3D 与 translateZ，避免变形溢出 */
+@media(max-width:700px){
+  .work.tilt3d{transform:none!important;min-height:260px}
+  .work.tilt3d::before{transform:none!important}
+}
+
+@media(max-width:600px){
+  /* 首屏 tagline 允许完整换行、不出现孤立符号 */
+  .tagline{font-size:11px;line-height:1.7;max-width:100%}
+  /* 关于我文字区宽度自适应 */
+  .about-text,.about-visual{width:100%;max-width:100%}
+  .about-text h3{font-size:26px}
+  /* 照片文件夹在小屏按比例缩小并留出弹出空间 */
+  .about-visual{min-height:430px;overflow:hidden}
+  .photo-folder{--base-scale:.52;top:0;margin-top:20px}
+  .folder-tip{font-size:9px;bottom:-26px;letter-spacing:.1em}
+  /* 信息网格在小屏单列 */
+  .info-grid{grid-template-columns:1fr}
+  /* 技能、经历、联系区防止溢出 */
+  .skills-wrap,.strengths,.timeline,.contact-card{width:100%;max-width:100%}
+  .tool-grid{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}
+  /* 页脚文字不溢出 */
+  footer{padding:24px 16px;font-size:11px;word-break:break-all}
+}
+/* 超窄屏（<380px）进一步收紧 */
+@media(max-width:380px){
+  .wrap{padding:0 16px}
+  .hero-in{padding:104px 16px 70px}
+  .h1,h1{font-size:clamp(42px,12vw,64px)}
+  .photo-folder{--base-scale:.45}
+  .about-visual{min-height:380px}
+  .hero-btns{flex-direction:column;gap:12px}
+  .hero-btns .btn{width:100%;justify-content:center}
 }
 </style>
 </head>
